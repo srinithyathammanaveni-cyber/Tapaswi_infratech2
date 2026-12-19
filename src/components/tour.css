@@ -1,0 +1,26 @@
+.tour { position: relative; background: #04070b; color: #eef1f5; }
+.tour__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.tour__gl { position: absolute; inset: 0; cursor: grab; }
+.tour__top { position: absolute; top: 78px; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 4%; gap: 12px; flex-wrap: wrap; pointer-events: none; }
+.tour__top span { font: 600 1.4rem 'Cormorant Garamond', serif; } .tour__top i { color: #c9a24b; }
+.tour__top div { display: flex; gap: 8px; pointer-events: auto; }
+.tour button { font: 500 13px Outfit, sans-serif; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: rgba(4,7,11,.6); color: #fff; cursor: pointer; backdrop-filter: blur(6px); }
+.tour button.on, .tour button.gold { background: #c9a24b; color: #0f1b2d; border-color: #c9a24b; }
+.tour__room { position: absolute; left: 4%; bottom: 8%; max-width: 360px; pointer-events: none; }
+.tour__room small { letter-spacing: .2em; text-transform: uppercase; color: #c9a24b; font-size: 11px; }
+.tour__room h3 { font: 600 clamp(2.2rem, 6vw, 4rem)/1 'Cormorant Garamond', serif; color: #fff; margin: 4px 0 8px; }
+.tour__room code { display: block; font-size: 12px; opacity: .75; } .tour__room p { font-size: 13px; opacity: .6; margin-top: 8px; }
+.tour__plan { position: absolute; right: 4%; bottom: 8%; width: 170px; background: rgba(4,7,11,.65); border: 1px solid rgba(255,255,255,.2); border-radius: 10px; padding: 6px; }
+.tour__plan rect { fill: rgba(255,255,255,.06); stroke: #c9a24b; stroke-width: 1.5; cursor: pointer; } .tour__plan g:hover rect { fill: rgba(201,162,75,.3); }
+.tour__plan text { fill: #fff; font-size: 11px; text-anchor: middle; pointer-events: none; } .tour__plan circle, .tour__plan path { fill: #c9a24b; opacity: .9; }
+.tour__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.15); } .tour__bar i { display: block; height: 100%; background: #c9a24b; }
+.tour__modal { position: absolute; inset: 0; background: rgba(0,0,0,.7); display: grid; place-items: center; z-index: 5; }
+.tour__modal form { background: #0f1b2d; padding: 28px; border-radius: 16px; width: min(380px, 90%); display: grid; gap: 12px; }
+.tour__modal h3 { font: 600 1.7rem 'Cormorant Garamond', serif; } .tour__modal input { padding: 12px; border-radius: 10px; border: 1px solid #38455a; background: #08111d; color: #fff; font: inherit; }
+@media (max-width: 700px) { .tour__plan { width: 110px; } .tour__top span { display: none; } }
+/* keep overlay text readable over the daylight sky */
+.tour__stage::before, .tour__stage::after { content: ''; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
+.tour__stage::before { top: 0; height: 170px; background: linear-gradient(rgba(4,7,11,.65), transparent); }
+.tour__stage::after { bottom: 0; height: 45%; background: linear-gradient(transparent, rgba(4,7,11,.6)); }
+.tour__top, .tour__room, .tour__plan, .tour__bar { z-index: 2; }
+.tour__top div { flex-wrap: wrap; }
